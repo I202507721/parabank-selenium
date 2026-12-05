@@ -6,6 +6,7 @@ import io.cucumber.java.ParameterType;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.actors.OnStage;
 import pe.edu.cibertec.parabank.models.Cliente;
+import pe.edu.cibertec.parabank.models.DatosPago;
 
 import java.util.HashMap;
 import java.util.List;
@@ -40,6 +41,27 @@ public class ParameterDefinitions {
                 datos.get("usuario"),
                 datos.get("clave"),
                 datos.get("confirmacion")
+        );
+    }
+
+    @DataTableType
+    public DatosPago datosPagoDesdeTablaVertical(DataTable tabla) {
+        Map<String, String> datos = new HashMap<>();
+        for (List<String> fila : tabla.cells()) {
+            if (fila.size() >= 2 && fila.get(0) != null) {
+                datos.put(fila.get(0).trim(), fila.get(1));
+            }
+        }
+        return new DatosPago(
+                datos.getOrDefault("beneficiario", ""),
+                datos.getOrDefault("direccion", ""),
+                datos.getOrDefault("ciudad", ""),
+                datos.getOrDefault("estado", ""),
+                datos.getOrDefault("codigoPostal", ""),
+                datos.getOrDefault("telefono", ""),
+                datos.getOrDefault("cuentaDestino", ""),
+                datos.getOrDefault("verificarCuenta", ""),
+                datos.getOrDefault("monto", "")
         );
     }
 }
